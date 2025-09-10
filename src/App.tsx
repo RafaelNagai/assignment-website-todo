@@ -5,7 +5,7 @@ import './App.css';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex flex-col items-center p-4">
+    <div className="min-h-screen bg-blue-500 flex flex-col items-center p-4">
       <h1 className="text-5xl font-extrabold text-blue-600 dark:text-blue-400 mb-8">
         My Todo App
       </h1>

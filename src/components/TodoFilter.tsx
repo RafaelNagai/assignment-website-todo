@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFilter } from '../features/todos/todosSlice';
-import { RootState } from '../store';
+import type { RootState } from '../store';
 
 const TodoFilter: React.FC = () => {
   const dispatch = useDispatch();
