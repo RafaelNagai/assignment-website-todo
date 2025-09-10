@@ -15,7 +15,7 @@ const TodoList: React.FC = () => {
   });
 
   return (
-    <ul className="bg-white rounded-md shadow-md dark:bg-gray-800">
+    <ul className="bg-white dark:bg-gray-800 shadow-lg rounded-xl overflow-hidden divide-y divide-gray-200 dark:divide-gray-700 mt-6">
       {filteredTodos.map((todo) => (
         <TodoItem key={todo.id} todo={todo} />
       ))}

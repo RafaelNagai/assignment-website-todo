@@ -23,13 +23,13 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
   };
 
   return (
-    <li className="flex items-center justify-between p-3 bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-      <div className="flex items-center">
+    <li className="flex items-center justify-between p-4 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 border-b last:border-b-0 border-gray-200 dark:border-gray-700">
+      <div className="flex items-center flex-grow">
         <input
           type="checkbox"
           checked={todo.completed}
           onChange={() => dispatch(toggleTodo(todo.id))}
-          className="mr-3 h-5 w-5 text-blue-600 rounded focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600"
+          className="form-checkbox h-6 w-6 text-blue-500 rounded-full border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:ring-blue-400 focus:ring-2 transition-all duration-200 cursor-pointer"
         />
         {isEditing ? (
           <input
@@ -42,36 +42,37 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
                 handleEdit();
               }
             }}
-            className="flex-grow p-1 border rounded focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-gray-700 dark:text-white dark:border-gray-600"
+            className="ml-4 flex-grow p-2 text-lg border-b-2 border-blue-400 focus:outline-none bg-transparent dark:text-gray-100 transition-colors duration-200"
+            autoFocus
           />
         ) : (
           <span
-            className={`text-gray-900 dark:text-gray-100 ${todo.completed ? 'line-through text-gray-500 dark:text-gray-400' : ''}`}
+            className={`ml-4 text-lg font-medium text-gray-900 dark:text-gray-100 ${todo.completed ? 'line-through text-gray-500 dark:text-gray-400 italic' : ''} flex-grow`}
             onDoubleClick={() => setIsEditing(true)}
           >
             {todo.text}
           </span>
         )}
       </div>
-      <div className="flex items-center space-x-2">
+      <div className="flex items-center space-x-3 ml-4">
         {isEditing ? (
           <button
             onClick={handleEdit}
-            className="px-3 py-1 text-sm bg-green-500 text-white rounded hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="px-4 py-2 text-sm font-semibold bg-green-500 text-white dark:bg-green-600 dark:text-white rounded-lg hover:bg-green-600 dark:hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400 transition-colors duration-200 shadow-sm"
           >
             Save
           </button>
         ) : (
           <button
             onClick={() => setIsEditing(true)}
-            className="px-3 py-1 text-sm bg-yellow-500 text-white rounded hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+            className="px-4 py-2 text-sm font-semibold bg-yellow-500 text-white dark:bg-yellow-600 dark:text-white rounded-lg hover:bg-yellow-600 dark:hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition-colors duration-200 shadow-sm"
           >
             Edit
           </button>
         )}
         <button
           onClick={() => dispatch(deleteTodo(todo.id))}
-          className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+          className="px-4 py-2 text-sm font-semibold bg-red-500 text-white dark:bg-red-600 dark:text-white rounded-lg hover:bg-red-600 dark:hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 transition-colors duration-200 shadow-sm"
         >
           Delete
         </button>
