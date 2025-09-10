@@ -36,13 +36,12 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
             type="text"
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
-            onBlur={handleEdit}
             onKeyPress={(e) => {
               if (e.key === 'Enter') {
                 handleEdit();
               }
             }}
-            className="ml-4 flex-grow p-2 text-lg border-b-2 border-blue-400 focus:outline-none bg-transparent dark:text-gray-100 transition-colors duration-200"
+            className="ml-4 w-full flex-grow p-2 text-lg border-b-2 border-blue-400 focus:outline-none bg-transparent dark:text-gray-100 transition-colors duration-200"
             autoFocus
           />
         ) : (
